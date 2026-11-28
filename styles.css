@@ -332,7 +332,7 @@ img {
   margin: 0 0 0.85rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(5rem, 16vw, 10rem);
+  font-size: clamp(4.25rem, 12vw, 8.5rem);
   line-height: 0.82;
   letter-spacing: -0.07em;
   color: var(--ink);
@@ -340,6 +340,20 @@ img {
   transform: translateY(28px);
   animation: rise 1s var(--ease) 0.2s forwards;
   text-shadow: 0 0 40px rgba(245, 185, 66, 0.12);
+}
+
+@media (max-height: 820px) {
+  .brand {
+    font-size: clamp(3.4rem, 11vh, 5.75rem);
+  }
+
+  .hero__content {
+    padding-bottom: clamp(2.75rem, 7vh, 4.5rem);
+  }
+
+  .hero__telemetry {
+    display: none;
+  }
 }
 
 .headline {
@@ -776,8 +790,27 @@ img {
   gap: 0;
 }
 
+.contact {
+  /* Enough runway so #contact can settle under the fixed nav */
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  scroll-margin-top: calc(var(--nav-h) + 0.5rem);
+}
+
+.about,
+.pipeline,
+.work,
+.repos {
+  scroll-margin-top: calc(var(--nav-h) + 0.5rem);
+}
+
 .contact .section__lede {
   margin-bottom: 1.5rem;
+}
+
+.hero {
+  scroll-margin-top: 0;
 }
 
 .footer {
