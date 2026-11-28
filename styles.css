@@ -522,7 +522,8 @@ img {
   border-radius: 50%;
   mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 78%);
   -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 78%);
-  transform: translate(-50%, -50%);
+  /* Optical center on the eyes (ears pull geometric center up) */
+  transform: translate(-50%, -44%);
   animation: hero-breathe 16s var(--ease) infinite alternate;
 }
 
@@ -1256,10 +1257,10 @@ img {
 
 @keyframes hero-breathe {
   from {
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -44%) scale(1);
   }
   to {
-    transform: translate(-50%, -50%) scale(1.05);
+    transform: translate(-50%, -44%) scale(1.05);
   }
 }
 
@@ -1707,7 +1708,7 @@ img {
   }
 
   .hero__avatar {
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -44%);
   }
 
   .hero__focus {
