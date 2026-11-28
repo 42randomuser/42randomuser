@@ -439,27 +439,6 @@ img {
   border-width: 0 1.5px 1.5px 0;
 }
 
-.hero__telemetry {
-  position: absolute;
-  top: 1.25rem;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0 var(--pad);
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(245, 185, 66, 0.55);
-}
-
-.hero__lock {
-  animation: lock-blink 2.4s ease-in-out infinite;
-}
-
 .hero__avatar {
   position: absolute;
   top: 16%;
@@ -1224,16 +1203,6 @@ img {
   }
 }
 
-@keyframes lock-blink {
-  0%,
-  100% {
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-
 @keyframes scroll-pulse {
   0%,
   100% {
@@ -1264,12 +1233,6 @@ img {
     top: 20%;
     width: min(46vw, 180px);
     opacity: 0.32;
-  }
-
-  .hero__telemetry {
-    flex-wrap: wrap;
-    gap: 0.3rem 1rem;
-    font-size: 0.58rem;
   }
 
   .work-row__desc {
@@ -1304,7 +1267,6 @@ img {
   .hero__avatar,
   .hero__beam,
   .hero__reticule,
-  .hero__lock,
   .scroll-hint__line,
   .status-dot,
   .brand,
