@@ -72,7 +72,7 @@
 
   /* Reveal */
   const revealTargets = document.querySelectorAll(
-    ".reveal-ready, .prose p, .meta-block, .pipe__stage, .work-row, .home-strip__link, .project__body p, .project__tags, .pipe__detail, .skill-tree, .skill-panel"
+    ".reveal-ready, .prose p, .meta-block, .pipe__stage, .work-row, .home-strip__link, .project__body p, .project__tags, .pipe__detail, .skill-tree, .skill-panel, .section__title, .section__lede, .eyebrow, .contact-block__lede, .project__summary, .project__actions"
   );
   revealTargets.forEach((el) => el.classList.add("reveal"));
 
@@ -88,15 +88,29 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" }
     );
     revealTargets.forEach((el, i) => {
-      el.style.transitionDelay = `${Math.min(i * 0.035, 0.25)}s`;
+      el.style.transitionDelay = `${Math.min(i * 0.05, 0.4)}s`;
       observer.observe(el);
     });
     window.setTimeout(() => {
       revealTargets.forEach((el) => el.classList.add("is-visible"));
-    }, 4500);
+    }, 5000);
+  }
+
+  /* Soft parallax on hero focus */
+  const focus = document.querySelector(".hero__focus");
+  if (focus && finePointer && !reduceMotion) {
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        const nx = (e.clientX / window.innerWidth - 0.5) * 12;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 8;
+        focus.style.translate = `${nx}px ${ny}px`;
+      },
+      { passive: true }
+    );
   }
 
   /* Skill tree */

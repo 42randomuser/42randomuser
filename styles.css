@@ -370,8 +370,8 @@ img {
   z-index: 0;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 50% 42% at 50% 38%, rgba(245, 185, 66, 0.1), transparent 62%),
-    radial-gradient(ellipse 35% 30% at 50% 70%, rgba(200, 136, 26, 0.05), transparent 55%),
+    radial-gradient(ellipse 48% 42% at 72% 36%, rgba(245, 185, 66, 0.11), transparent 62%),
+    radial-gradient(ellipse 35% 30% at 18% 78%, rgba(200, 136, 26, 0.05), transparent 55%),
     linear-gradient(160deg, #0a0907 0%, #050505 50%, #0b0906 100%);
 }
 
@@ -392,23 +392,25 @@ img {
   animation: beam-sweep 10s ease-in-out infinite;
 }
 
+/* Target lock on the right — avatar perfectly centered inside */
 .hero__focus {
   position: absolute;
-  top: 18%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(42vw, 280px);
+  top: 50%;
+  right: clamp(6%, 10vw, 12%);
+  transform: translateY(-54%);
+  width: min(34vw, 270px);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
+  animation: focus-drift 14s var(--ease) infinite alternate;
 }
 
 .hero__reticule {
   position: absolute;
   inset: 0;
-  opacity: 0.4;
-  animation: reticule-pulse 5s ease-in-out infinite;
+  opacity: 0.55;
   pointer-events: none;
+  animation: reticule-pulse 4.5s ease-in-out infinite;
 }
 
 .hero__reticule span {
@@ -422,22 +424,53 @@ img {
 .hero__reticule span:nth-child(1) {
   top: 0;
   left: 0;
-  border-width: 1.5px 0 0 1.5px;
+  border-width: 2px 0 0 2px;
 }
 .hero__reticule span:nth-child(2) {
   top: 0;
   right: 0;
-  border-width: 1.5px 1.5px 0 0;
+  border-width: 2px 2px 0 0;
 }
 .hero__reticule span:nth-child(3) {
   bottom: 0;
   left: 0;
-  border-width: 0 0 1.5px 1.5px;
+  border-width: 0 0 2px 2px;
 }
 .hero__reticule span:nth-child(4) {
   bottom: 0;
   right: 0;
-  border-width: 0 1.5px 1.5px 0;
+  border-width: 0 2px 2px 0;
+}
+
+.hero__crosshair {
+  position: absolute;
+  inset: 18%;
+  border: 1px solid rgba(245, 185, 66, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero__crosshair::before,
+.hero__crosshair::after {
+  content: "";
+  position: absolute;
+  background: rgba(245, 185, 66, 0.35);
+}
+
+.hero__crosshair::before {
+  left: 50%;
+  top: -8%;
+  bottom: -8%;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.hero__crosshair::after {
+  top: 50%;
+  left: -8%;
+  right: -8%;
+  height: 1px;
+  transform: translateY(-50%);
 }
 
 .hero__corners {
@@ -478,16 +511,16 @@ img {
 .hero__avatar {
   position: relative;
   z-index: 1;
-  width: 72%;
-  height: auto;
-  aspect-ratio: 1;
+  width: 68%;
+  height: 68%;
   object-fit: cover;
-  object-position: center 20%;
-  opacity: 0.5;
+  object-position: center center;
+  opacity: 0.55;
   mix-blend-mode: luminosity;
-  mask-image: radial-gradient(circle at 50% 42%, #000 40%, transparent 72%);
-  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 40%, transparent 72%);
-  animation: hero-breathe 18s var(--ease) infinite alternate;
+  border-radius: 50%;
+  mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 78%);
+  animation: hero-breathe 16s var(--ease) infinite alternate;
 }
 
 .hero__content {
@@ -1190,9 +1223,9 @@ img {
 
 /* Reveal */
 .reveal {
-  opacity: 0.2;
-  transform: translateY(16px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
 }
 
 .reveal.is-visible {
@@ -1223,18 +1256,27 @@ img {
     transform: scale(1);
   }
   to {
-    transform: scale(1.04);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes focus-drift {
+  from {
+    transform: translateY(-54%) translateX(0);
+  }
+  to {
+    transform: translateY(-50%) translateX(-1.5%);
   }
 }
 
 @keyframes beam-sweep {
   0%,
   100% {
-    left: 28%;
+    left: 22%;
     opacity: 0.25;
   }
   50% {
-    left: 72%;
+    left: 78%;
     opacity: 0.7;
   }
 }
@@ -1242,12 +1284,21 @@ img {
 @keyframes reticule-pulse {
   0%,
   100% {
-    opacity: 0.2;
+    opacity: 0.38;
     transform: scale(1);
   }
   50% {
-    opacity: 0.4;
-    transform: scale(1.03);
+    opacity: 0.7;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes float-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
   }
 }
 
@@ -1532,6 +1583,39 @@ img {
   transform: scale(1.08);
 }
 
+.section__title,
+.page-title {
+  transition: letter-spacing 0.4s var(--ease);
+}
+
+.pipe__stage {
+  transition: opacity 0.45s var(--ease), background 0.4s ease, transform 0.45s var(--ease);
+}
+
+.pipe__stage:hover {
+  transform: translateX(4px);
+}
+
+.meta-block {
+  transition: transform 0.4s var(--ease);
+}
+
+.meta-block:hover {
+  transform: translateY(-2px);
+}
+
+.project__title {
+  animation: rise-soft 0.8s var(--ease) both;
+}
+
+.contact-block__title {
+  animation: rise-soft 0.8s var(--ease) both;
+}
+
+.footer {
+  animation: rise-soft 0.9s var(--ease) 0.2s both;
+}
+
 @media (max-width: 900px) {
   .skill-tree {
     min-height: 36rem;
@@ -1557,12 +1641,15 @@ img {
 
 @media (max-width: 720px) {
   .hero__focus {
-    top: 14%;
-    width: min(56vw, 200px);
+    top: 28%;
+    right: 4%;
+    width: min(48vw, 180px);
+    transform: translateY(-50%);
+    animation: none;
   }
 
   .hero__avatar {
-    opacity: 0.38;
+    opacity: 0.4;
   }
 
   .work-row__desc {
@@ -1601,27 +1688,31 @@ img {
   .hero__avatar,
   .hero__beam,
   .hero__reticule,
+  .hero__focus,
   .scroll-hint__line,
   .status-dot,
   .brand,
   .headline,
   .lede,
   .cta,
-  .scroll-hint {
+  .scroll-hint,
+  .footer,
+  .project__title,
+  .contact-block__title {
     animation: none !important;
     opacity: 1;
     transform: none;
   }
 
+  .hero__focus {
+    transform: translateY(-50%);
+  }
+
   .hero__beam {
     left: 50%;
     opacity: 0.4;
-    animation: none !important;
   }
 
-  .hero__focus {
-    transform: translateX(-50%);
-  }
 
   .reveal {
     opacity: 1;
