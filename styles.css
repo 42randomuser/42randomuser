@@ -509,17 +509,20 @@ img {
 }
 
 .hero__avatar {
-  position: relative;
+  position: absolute;
   z-index: 1;
-  width: 68%;
-  height: 68%;
+  top: 50%;
+  left: 50%;
+  width: 62%;
+  height: 62%;
   object-fit: cover;
-  object-position: center center;
-  opacity: 0.55;
+  object-position: 50% 28%;
+  opacity: 0.58;
   mix-blend-mode: luminosity;
   border-radius: 50%;
-  mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 78%);
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 78%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 78%);
+  transform: translate(-50%, -50%);
   animation: hero-breathe 16s var(--ease) infinite alternate;
 }
 
@@ -1253,10 +1256,10 @@ img {
 
 @keyframes hero-breathe {
   from {
-    transform: scale(1);
+    transform: translate(-50%, -50%) scale(1);
   }
   to {
-    transform: scale(1.05);
+    transform: translate(-50%, -50%) scale(1.05);
   }
 }
 
@@ -1701,7 +1704,10 @@ img {
   .contact-block__title {
     animation: none !important;
     opacity: 1;
-    transform: none;
+  }
+
+  .hero__avatar {
+    transform: translate(-50%, -50%);
   }
 
   .hero__focus {
