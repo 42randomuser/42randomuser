@@ -1,20 +1,63 @@
-# ∅ — Silence. Signal net.
+<!--
+  Native GitHub profile README.
+  Brand: ∅ — anonymous / abstract. No personal identity.
+  Separators: assets/wave.svg only (no --- / <hr> / h1–h2 border rules).
+  Titles: SVG wordmarks (GitHub strips large inline font-size styles).
+-->
 
-Anonymous portfolio site in the amber HUD theme.
+<div align="center">
 
-- Brand: **∅** (no personal identity)
-- Stack mood: C · Shell · Make · Git · Fedora · Vim
-- Domains: networking · forensic · cyber
+  <img src="assets/banner-net.svg?v=hud1" alt="Silence. Signal net." width="100%" />
 
-## Preview
+  <br/>
 
-```bash
-python3 -m http.server 8765 --bind 127.0.0.1
-```
+  <img src="assets/title-brand.svg" alt="∅" width="160" />
 
-Open `http://127.0.0.1:8765`.
+  <p><em>Silence. Signal net.</em></p>
 
-## Note
+  <p>
+    A presence without a face —<br/>
+    only the work, and the gaze.
+  </p>
 
-Native GitHub profile README lives in [`42randomuser/42randomuser`](https://github.com/42randomuser/42randomuser).
-This repo hosts the multi-section portfolio surface.
+  <img src="assets/wave.svg" alt="" width="720" />
+
+</div>
+
+<br/>
+
+<div align="center">
+
+  <img src="assets/title-stack.svg" alt="Stack" width="280" />
+
+  <p><em>Tools, not biography.</em></p>
+
+  <img src="assets/stack.svg?v=en" alt="Stack — C, Shell, Make, Git, Fedora, Vim · networking, forensic, cyber (pentest / red team)" width="900" />
+
+</div>
+
+<br/>
+
+<div align="center">
+
+  <img src="assets/wave.svg" alt="" width="640" />
+
+</div>
+
+<br/>
+
+<div align="center">
+
+  <img src="assets/avatar.png" width="112" height="112" alt="avatar" />
+
+</div>
+
+<br/>
+
+<div align="center">
+
+  <img src="assets/wave.svg" alt="" width="520" />
+
+  <p><sub>∅ — the signal, not the name.</sub></p>
+
+</div>
