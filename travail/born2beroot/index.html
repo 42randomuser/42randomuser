@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Serveur Debian minimal — disque chiffré, LVM, pare-feu, SSH restreint, monitoring." />
+  <meta name="description" content="Serveur Debian durci : chiffrement disque, LVM, pare-feu, SSH restreint et supervision." />
   <meta name="theme-color" content="#050505" />
   <title>Born2beRoot — ∅</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,9 +21,9 @@
     <button class="topnav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <div class="topnav__links" id="nav-links">
       <a href="/">Accueil</a>
-      <a href="/signal/">Signal</a>
-      <a href="/pipeline/">Pipeline</a>
-      <a href="/travail/" aria-current="page">Travail</a>
+      <a href="/signal/">Profil</a>
+      <a href="/pipeline/">Parcours</a>
+      <a href="/travail/" aria-current="page">Projets</a>
       <a href="/contact/">Contact</a>
     </div>
     <a class="topnav__cta" href="https://github.com/42randomuser" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -32,20 +32,20 @@
   <div class="page">
   <main class="page__main project" id="contenu">
     <div class="project__inner">
-      <p class="back-link"><a href="/travail/">← Travail</a></p>
-      <p class="project__meta">Sysadmin · hardening</p>
+      <p class="back-link"><a href="/travail/">← Projets</a></p>
+      <p class="project__meta">Sysadmin · Sécurité</p>
       <h1 class="project__title">Born2beRoot</h1>
-      <p class="project__summary">Serveur Debian minimal — disque chiffré, LVM, pare-feu, SSH restreint, monitoring.</p>
+      <p class="project__summary">Serveur Debian durci : chiffrement disque, LVM, pare-feu, SSH restreint et supervision.</p>
       <div class="project__body">
         
-      <p>Machine virtuelle sans interface graphique. Debian stable, volume LUKS, deux stacks LVM, politique de mots de passe stricte et <strong>sudo</strong> restreint.</p>
-      <h2>Durcissement</h2>
-      <p>SSH sur un port unique, root refusé, UFW qui ne laisse passer que ce flux. Un script de monitoring rapporte l’état du serveur à intervalle régulier.</p>
-      <h2>Craft</h2>
-      <p>Administration système vue comme terrain : cloisonner, journaliser, réduire la surface d’attaque — sans décor inutile.</p>
+      <p>Mise en place d’un serveur Debian minimal sans interface graphique, avec volume chiffré (LUKS), partitions LVM, politique de mots de passe et droits sudo contrôlés.</p>
+      <h2>Mesures de sécurité</h2>
+      <p>SSH sur un port dédié sans accès root, pare-feu UFW restrictif, script de supervision périodique de l’état machine.</p>
+      <h2>Compétences</h2>
+      <p>Administration Linux, durcissement, réseau, journalisation, automatisation légère.</p>
     
       </div>
-      <ul class="project__tags" aria-label="Tags">
+      <ul class="project__tags" aria-label="Technologies">
         <li>Debian</li>
         <li>LVM</li>
         <li>LUKS</li>
@@ -59,7 +59,7 @@
     </div>
   </main>
   <footer class="footer">
-    <p class="footer__mark"><span aria-hidden="true">∅</span> · Silence. Signal net.</p>
+    <p class="footer__mark"><span aria-hidden="true">∅</span> · Portfolio technique</p>
     <p><a href="https://github.com/42randomuser" target="_blank" rel="noopener noreferrer">GitHub</a></p>
   </footer>
   <script src="/main.js"></script>
