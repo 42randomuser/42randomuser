@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Projets du cursus 42 et projets personnels : C, systèmes, OSINT, automatisation." />
+  <meta name="description" content="Projets classés : cursus 42 (tronc commun) et side projects." />
   <meta name="theme-color" content="#050505" />
   <title>Projets — ∅ · école 42</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,20 +34,23 @@
     <div class="page-hero__glow" aria-hidden="true"></div>
     <div class="page-hero__inner">
       <p class="eyebrow">Projets</p>
-      <h1 class="page-title">Cursus 42 et projets personnels.</h1>
-      <p class="page-lede">Chaque fiche indique si le projet appartient au cursus 42 ou s’agit d’un projet personnel, avec contexte technique et compétences.</p>
+      <h1 class="page-title">Deux catégories.</h1>
+      <p class="page-lede">Cursus 42 (tronc commun) d’un côté, side projects de l’autre. La piscine Python est au même cercle du tronc commun que Born2beRoot.</p>
     </div>
   </header>
   <main class="page__main" id="contenu">
-    <section class="section section--tight">
+    <section class="section section--tight" id="cursus">
       <div class="section__inner">
+        <p class="eyebrow">Catégorie 01</p>
+        <h2 class="section__title">Cursus 42</h2>
+        <p class="section__lede">Tronc commun — push_swap, Born2beRoot, piscine Python (même cercle), modules Python.</p>
         <ul class="work-list">
           <li>
             <a class="work-row" href="/travail/pushswap/">
               <span>
-                <span class="work-row__meta">Projet 42 · C · Algorithmes</span>
+                <span class="work-row__meta">Cursus 42 · Tronc commun · C</span>
                 <span class="work-row__name">push_swap</span>
-                <span class="work-row__desc">Projet du cursus 42 : tri d’entiers sur deux piles avec stratégies adaptées au désordre.</span>
+                <span class="work-row__desc">Tri d’entiers sur deux piles avec stratégies adaptées au désordre des données.</span>
               </span>
               <span class="work-row__go" aria-hidden="true">→</span>
             </a>
@@ -55,17 +58,46 @@
           <li>
             <a class="work-row" href="/travail/born2beroot/">
               <span>
-                <span class="work-row__meta">Projet 42 · Sysadmin · Sécurité</span>
+                <span class="work-row__meta">Cursus 42 · Tronc commun · Sysadmin</span>
                 <span class="work-row__name">Born2beRoot</span>
-                <span class="work-row__desc">Projet 42 : serveur Debian durci — chiffrement, LVM, pare-feu, SSH et supervision.</span>
+                <span class="work-row__desc">Serveur Debian durci : chiffrement, LVM, pare-feu, SSH et supervision.</span>
               </span>
               <span class="work-row__go" aria-hidden="true">→</span>
             </a>
           </li>
           <li>
+            <a class="work-row" href="/travail/piscine-python/">
+              <span>
+                <span class="work-row__meta">Cursus 42 · Tronc commun · Python</span>
+                <span class="work-row__name">piscine-python</span>
+                <span class="work-row__desc">Modules Python du tronc commun — même cercle que Born2beRoot.</span>
+              </span>
+              <span class="work-row__go" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="work-row" href="/travail/modules-python/">
+              <span>
+                <span class="work-row__meta">Cursus 42 · Tronc commun · Python</span>
+                <span class="work-row__name">modules-python</span>
+                <span class="work-row__desc">Modules Python du cursus 42 pour consolider syntaxe et patterns.</span>
+              </span>
+              <span class="work-row__go" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="section" id="sides">
+      <div class="section__inner">
+        <p class="eyebrow">Catégorie 02</p>
+        <h2 class="section__title">Side projects</h2>
+        <p class="section__lede">Projets personnels hors sujet 42 — outils, OSINT, bots, front-end.</p>
+        <ul class="work-list">
+          <li>
             <a class="work-row" href="/travail/bot-protect/">
               <span>
-                <span class="work-row__meta">Projet personnel · JavaScript · Discord</span>
+                <span class="work-row__meta">Side project · JavaScript · Discord</span>
                 <span class="work-row__name">bot-protect</span>
                 <span class="work-row__desc">Bot de modération multi-serveurs : anti-raid, anti-spam, rôles staff et journaux.</span>
               </span>
@@ -75,9 +107,9 @@
           <li>
             <a class="work-row" href="/travail/blackcat/">
               <span>
-                <span class="work-row__meta">Projet personnel · Node · OSINT</span>
+                <span class="work-row__meta">Side project · Node · OSINT</span>
                 <span class="work-row__name">BlackCat</span>
-                <span class="work-row__desc">Console locale de recherche et d’OSINT : authentification, bases SQLite et clonage de sites.</span>
+                <span class="work-row__desc">Console locale de recherche et d’OSINT : auth, bases SQLite et clonage de sites.</span>
               </span>
               <span class="work-row__go" aria-hidden="true">→</span>
             </a>
@@ -85,9 +117,9 @@
           <li>
             <a class="work-row" href="/travail/42tui-client/">
               <span>
-                <span class="work-row__meta">Projet personnel · Python · TUI</span>
+                <span class="work-row__meta">Side project · Python · TUI</span>
                 <span class="work-row__name">42tui-client</span>
-                <span class="work-row__desc">Client terminal pour le suivi de projets 42, notes et activité de développement.</span>
+                <span class="work-row__desc">Client terminal pour projets 42, notes et activité de développement.</span>
               </span>
               <span class="work-row__go" aria-hidden="true">→</span>
             </a>
@@ -95,7 +127,7 @@
           <li>
             <a class="work-row" href="/travail/utils-windows/">
               <span>
-                <span class="work-row__meta">Projet personnel · C# · Windows</span>
+                <span class="work-row__meta">Side project · C# · Windows</span>
                 <span class="work-row__name">PULSE (utils_Windows)</span>
                 <span class="work-row__desc">Utilitaire WPF natif : supervision RAM/CPU/disque et outils système.</span>
               </span>
@@ -105,29 +137,9 @@
           <li>
             <a class="work-row" href="/travail/opanama/">
               <span>
-                <span class="work-row__meta">Projet personnel · TypeScript · Front-end</span>
+                <span class="work-row__meta">Side project · TypeScript · Front-end</span>
                 <span class="work-row__name">opanama</span>
-                <span class="work-row__desc">Site vitrine moderne : présentation produit et parcours de navigation soigné.</span>
-              </span>
-              <span class="work-row__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a class="work-row" href="/travail/modules-python/">
-              <span>
-                <span class="work-row__meta">Cursus 42 · Python</span>
-                <span class="work-row__name">modules-python</span>
-                <span class="work-row__desc">Modules Python du parcours 42 pour consolider syntaxe et patterns.</span>
-              </span>
-              <span class="work-row__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a class="work-row" href="/travail/piscine-python/">
-              <span>
-                <span class="work-row__meta">Piscine 42 · Python</span>
-                <span class="work-row__name">piscine-python</span>
-                <span class="work-row__desc">Travaux de piscine Python à 42 : bases, modules et méthode de travail.</span>
+                <span class="work-row__desc">Site vitrine moderne : présentation produit et navigation soignée.</span>
               </span>
               <span class="work-row__go" aria-hidden="true">→</span>
             </a>
@@ -135,15 +147,15 @@
           <li>
             <a class="work-row" href="/travail/discord-afk-bot/">
               <span>
-                <span class="work-row__meta">Projet personnel · JavaScript</span>
+                <span class="work-row__meta">Side project · JavaScript</span>
                 <span class="work-row__name">discord-afk-bot</span>
-                <span class="work-row__desc">Bot Discord officiel : mode absence et réponses automatiques aux messages privés et mentions.</span>
+                <span class="work-row__desc">Bot Discord : mode absence et réponses automatiques aux DMs et mentions.</span>
               </span>
               <span class="work-row__go" aria-hidden="true">→</span>
             </a>
           </li>
         </ul>
-        <p class="section__lede" style="margin-top:3rem;margin-bottom:1.25rem">Dépôts accessibles sur GitHub.</p>
+        <p class="section__lede" style="margin-top:3rem;margin-bottom:1.25rem">Tous les dépôts sur GitHub.</p>
         <a class="btn btn--primary" href="https://github.com/42randomuser?tab=repositories" target="_blank" rel="noopener noreferrer">Voir les dépôts</a>
       </div>
     </section>
