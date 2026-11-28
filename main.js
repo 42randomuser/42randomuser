@@ -18,13 +18,18 @@
           }
         });
       },
-      { threshold: 0.16, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
     );
 
     revealTargets.forEach((el, index) => {
-      el.style.transitionDelay = `${Math.min(index * 0.05, 0.35)}s`;
+      el.style.transitionDelay = `${Math.min(index * 0.04, 0.28)}s`;
       observer.observe(el);
     });
+
+    // Safety: never leave mid-page content half-hidden after first paint window.
+    window.setTimeout(() => {
+      revealTargets.forEach((el) => el.classList.add("is-visible"));
+    }, 4000);
   }
 
   const stages = Array.from(document.querySelectorAll(".pipe__stage"));
