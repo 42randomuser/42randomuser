@@ -9,272 +9,80 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="avatar.png" type="image/png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="/avatar.png" type="image/png" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
   <div class="scanlines" aria-hidden="true"></div>
-
   <a class="skip" href="#contenu">Aller au contenu</a>
-
   <nav class="topnav" aria-label="Navigation principale">
-    <a class="topnav__mark" href="#top" aria-label="Accueil">∅</a>
-    <div class="topnav__links">
-      <a href="#about">Signal</a>
-      <a href="#pipeline">Pipeline</a>
-      <a href="#work">Travail</a>
-      <a href="#contact">Contact</a>
+    <a class="topnav__mark" href="/" aria-label="Accueil">∅</a>
+    <button class="topnav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="topnav__links" id="nav-links">
+      <a href="/" aria-current="page">Accueil</a>
+      <a href="/signal/">Signal</a>
+      <a href="/pipeline/">Pipeline</a>
+      <a href="/travail/">Travail</a>
+      <a href="/contact/">Contact</a>
     </div>
     <a class="topnav__cta" href="https://github.com/42randomuser" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 
+  <div class="page">
   <header class="hero" id="top">
     <div class="hero__hud" aria-hidden="true">
       <div class="hero__field"></div>
       <div class="hero__beam"></div>
-      <div class="hero__reticule">
-        <span></span><span></span><span></span><span></span>
-      </div>
-      <div class="hero__corners">
-        <i></i><i></i><i></i><i></i>
-      </div>
+      <div class="hero__reticule"><span></span><span></span><span></span><span></span></div>
+      <div class="hero__corners"><i></i><i></i><i></i><i></i></div>
       <p class="hero__telemetry">
         <span>SYS // ∅</span>
         <span>LAT 00.00 · LON ∅.∅∅</span>
         <span class="hero__lock">LOCK</span>
       </p>
-      <img class="hero__avatar" src="avatar.png" alt="" width="320" height="320" decoding="async" fetchpriority="high" />
+      <img class="hero__avatar" src="/avatar.png" alt="" width="320" height="320" decoding="async" fetchpriority="high" />
     </div>
-
     <div class="hero__content">
       <p class="brand">∅</p>
       <h1 class="headline">Silence.<br />Signal net.</h1>
       <p class="lede">Une présence sans visage — seulement le travail, et le regard.</p>
       <div class="cta">
-        <a class="btn btn--primary" href="#work">Voir le travail</a>
-        <a class="btn btn--ghost" href="https://github.com/42randomuser" target="_blank" rel="noopener noreferrer">Ouvrir GitHub</a>
+        <a class="btn btn--primary" href="/travail/">Voir le travail</a>
+        <a class="btn btn--ghost" href="/signal/">Lire le signal</a>
       </div>
     </div>
-
-    <a class="scroll-hint" href="#about" aria-label="Aller au signal">
-      <span class="scroll-hint__line"></span>
-    </a>
+    <a class="scroll-hint" href="#apercu" aria-label="Continuer"><span class="scroll-hint__line"></span></a>
   </header>
-
-  <main id="contenu">
-    <section class="section about" id="about">
+  <main class="page__main" id="contenu">
+    <section class="section home-strip" id="apercu">
       <div class="section__inner">
-        <p class="eyebrow">ABOUT_SIGNAL</p>
-        <h2 class="section__title">Le signal, pas le nom.</h2>
-        <p class="section__lede">
-          Présence anonyme orientée craft&nbsp;: systèmes, réseaux, forensic et cyber
-          (pentest / red team). Le visage reste hors cadre — seuls restent les outils,
-          les dépôts, et la précision du regard.
-        </p>
-
-        <div class="about__grid">
-          <article class="panel">
-            <h3 class="panel__label">Stack</h3>
-            <ul class="chip-list" aria-label="Outils">
-              <li>C</li>
-              <li>Shell</li>
-              <li>Make</li>
-              <li>Git</li>
-              <li>Fedora</li>
-              <li>Vim</li>
-            </ul>
-          </article>
-          <article class="panel">
-            <h3 class="panel__label">Domaines</h3>
-            <ul class="chip-list" aria-label="Domaines">
-              <li>Networking</li>
-              <li>Forensic</li>
-              <li>Cyber</li>
-              <li>Pentest</li>
-              <li>Red team</li>
-            </ul>
-          </article>
-          <article class="panel panel--status">
-            <h3 class="panel__label">Statut</h3>
-            <p class="status-line"><span class="status-dot" aria-hidden="true"></span> Focus craft — systèmes · réseaux · cyber</p>
-            <p class="panel__note">∅ — the signal, not the name.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section pipeline" id="pipeline">
-      <div class="section__inner">
-        <p class="eyebrow">EXEC_PIPELINE</p>
-        <h2 class="section__title">Parcours en étages.</h2>
-        <p class="section__lede">
-          Un pipeline de craft — chaque étage affine le signal. Scrollez pour avancer l’horloge.
-        </p>
-
-        <ol class="pipe" id="pipe">
-          <li class="pipe__stage is-active" data-stage="0">
-            <span class="pipe__tick">01</span>
-            <div class="pipe__body">
-              <h3>Foundations</h3>
-              <p>C, Shell, Make — précision, structures, discipline du binaire.</p>
-            </div>
-          </li>
-          <li class="pipe__stage" data-stage="1">
-            <span class="pipe__tick">02</span>
-            <div class="pipe__body">
-              <h3>Systems</h3>
-              <p>Administration, durcissement, services — la machine comme terrain.</p>
-            </div>
-          </li>
-          <li class="pipe__stage" data-stage="2">
-            <span class="pipe__tick">03</span>
-            <div class="pipe__body">
-              <h3>Net &amp; cyber</h3>
-              <p>Réseaux, forensic, pentest / red team — lire le trafic, trouver la faille.</p>
-            </div>
-          </li>
-          <li class="pipe__stage" data-stage="3">
-            <span class="pipe__tick">04</span>
-            <div class="pipe__body">
-              <h3>Tools</h3>
-              <p>Bots, TUI, searchers, utilitaires — outiller le regard, automatiser le flux.</p>
-            </div>
-          </li>
-        </ol>
-
-        <div class="pipe__clock" aria-hidden="true">
-          <span class="pipe__clock-label">CLK</span>
-          <div class="pipe__clock-bar"><i id="pipe-fill"></i></div>
-          <span class="pipe__clock-val" id="pipe-val">01 / 04</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section work" id="work">
-      <div class="section__inner">
-        <p class="eyebrow">SELECTED_WORK</p>
-        <h2 class="section__title">Travail sélectionné.</h2>
-        <p class="section__lede">
-          Projets décrits par le craft — algorithmes, systèmes, protection, recherche, interfaces.
-        </p>
-
-        <ul class="work-list">
-          <li class="work-item">
-            <a href="https://github.com/42randomuser/pushswap" target="_blank" rel="noopener noreferrer">
-              <span class="work-item__meta">C · algorithme</span>
-              <span class="work-item__name">pushswap</span>
-              <span class="work-item__desc">Tri sur deux piles — stratégies adaptatives selon le désordre.</span>
-              <span class="work-item__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="work-item">
-            <a href="https://github.com/42randomuser/Born2beRoot" target="_blank" rel="noopener noreferrer">
-              <span class="work-item__meta">Sysadmin · hardening</span>
-              <span class="work-item__name">Born2beRoot</span>
-              <span class="work-item__desc">Administration système et durcissement d’un environnement serveur.</span>
-              <span class="work-item__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="work-item">
-            <a href="https://github.com/42randomuser/bot-protect" target="_blank" rel="noopener noreferrer">
-              <span class="work-item__meta">Discord · protection</span>
-              <span class="work-item__name">bot-protect</span>
-              <span class="work-item__desc">Bot de protection &amp; modération multi-serveurs — anti-raid, staff, logs.</span>
-              <span class="work-item__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="work-item">
-            <a href="https://github.com/42randomuser/BlackCat" target="_blank" rel="noopener noreferrer">
-              <span class="work-item__meta">Node · OSINT</span>
-              <span class="work-item__name">BlackCat</span>
-              <span class="work-item__desc">Console locale de recherche &amp; OSINT — auth, bases, clonage de sites.</span>
-              <span class="work-item__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="work-item">
-            <a href="https://github.com/42randomuser/modules-python" target="_blank" rel="noopener noreferrer">
-              <span class="work-item__meta">Python · modules</span>
-              <span class="work-item__name">modules-python</span>
-              <span class="work-item__desc">Modules Python — exercices et briques réutilisables.</span>
-              <span class="work-item__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="work-item">
-            <a href="https://github.com/42randomuser/opanama" target="_blank" rel="noopener noreferrer">
-              <span class="work-item__meta">Web · vitrine</span>
-              <span class="work-item__name">opanama</span>
-              <span class="work-item__desc">Site vitrine moderne — présentation produit, parcours soigné.</span>
-              <span class="work-item__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="work-item">
-            <a href="https://github.com/42randomuser/42tui-client" target="_blank" rel="noopener noreferrer">
-              <span class="work-item__meta">Python · TUI</span>
-              <span class="work-item__name">42tui-client</span>
-              <span class="work-item__desc">Client terminal — projets, notes, activité de code dans le shell.</span>
-              <span class="work-item__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="work-item">
-            <a href="https://github.com/42randomuser/discord-afk-bot" target="_blank" rel="noopener noreferrer">
-              <span class="work-item__meta">Discord · automation</span>
-              <span class="work-item__name">discord-afk-bot</span>
-              <span class="work-item__desc">Automatisation Discord — présence AFK et routines légères.</span>
-              <span class="work-item__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="work-item">
-            <a href="https://github.com/42randomuser/utils_Windows" target="_blank" rel="noopener noreferrer">
-              <span class="work-item__meta">Windows · utils</span>
-              <span class="work-item__name">utils_Windows</span>
-              <span class="work-item__desc">Utilitaires Windows — scripts et aides de productivité.</span>
-              <span class="work-item__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="work-item">
-            <a href="https://github.com/42randomuser/piscine-python" target="_blank" rel="noopener noreferrer">
-              <span class="work-item__meta">Python · piscine</span>
-              <span class="work-item__name">piscine-python</span>
-              <span class="work-item__desc">Travail de piscine Python — bases, itérations, discipline.</span>
-              <span class="work-item__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section repos" id="repos">
-      <div class="section__inner repos__inner">
-        <p class="eyebrow">ALL_REPOS</p>
-        <h2 class="section__title">Tous les dépôts.</h2>
-        <p class="section__lede">
-          Le flux complet vit sur GitHub — ouvrez, forkez, lisez le signal brut.
-        </p>
-        <a class="btn btn--primary" href="https://github.com/42randomuser?tab=repositories" target="_blank" rel="noopener noreferrer">
-          Parcourir les repos
+        <p class="eyebrow reveal-ready">NAV_MAP</p>
+        <h2 class="section__title reveal-ready">Quatre portes.</h2>
+        <p class="section__lede reveal-ready">Le site est un réseau de pages — pas un seul défilement. Choisissez un corridor.</p>
+        <a class="home-strip__link" href="/signal/">
+          <span><span class="home-strip__kicker">01</span><br /><span class="home-strip__label">Signal — craft &amp; stack</span></span>
+          <span aria-hidden="true">→</span>
         </a>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div class="section__inner contact__inner">
-        <p class="eyebrow">LINK_UP</p>
-        <h2 class="section__title">Continuer le signal.</h2>
-        <p class="section__lede">
-          Pas d’e-mail personnel. Un canal&nbsp;: GitHub. Une question, un fork, une idée — laissez une issue ou un ping sur un dépôt.
-        </p>
-        <a class="btn btn--primary" href="https://github.com/42randomuser" target="_blank" rel="noopener noreferrer">
-          Accéder à GitHub
+        <a class="home-strip__link" href="/pipeline/">
+          <span><span class="home-strip__kicker">02</span><br /><span class="home-strip__label">Pipeline — parcours</span></span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="home-strip__link" href="/travail/">
+          <span><span class="home-strip__kicker">03</span><br /><span class="home-strip__label">Travail — projets</span></span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="home-strip__link" href="/contact/">
+          <span><span class="home-strip__kicker">04</span><br /><span class="home-strip__label">Contact — GitHub</span></span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>
   </main>
-
   <footer class="footer">
-    <p><span aria-hidden="true">∅</span> · Silence. Signal net.</p>
+    <p class="footer__mark"><span aria-hidden="true">∅</span> · Silence. Signal net.</p>
+    <p><a href="https://github.com/42randomuser" target="_blank" rel="noopener noreferrer">GitHub</a></p>
   </footer>
-
-  <script src="main.js"></script>
+  <script src="/main.js"></script>
 </body>
 </html>

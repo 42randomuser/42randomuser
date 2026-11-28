@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Parcours de craft interactif : foundations, systems, net et cyber, tools." />
+  <meta name="theme-color" content="#050505" />
+  <title>Pipeline — ∅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="/avatar.png" type="image/png" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <nav class="topnav" aria-label="Navigation principale">
+    <a class="topnav__mark" href="/" aria-label="Accueil">∅</a>
+    <button class="topnav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="topnav__links" id="nav-links">
+      <a href="/">Accueil</a>
+      <a href="/signal/">Signal</a>
+      <a href="/pipeline/" aria-current="page">Pipeline</a>
+      <a href="/travail/">Travail</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <a class="topnav__cta" href="https://github.com/42randomuser" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+
+  <div class="page">
+  <header class="page-hero">
+    <div class="page-hero__glow" aria-hidden="true"></div>
+    <div class="page-hero__inner">
+      <p class="eyebrow">EXEC_PIPELINE</p>
+      <h1 class="page-title">Parcours en étages.</h1>
+      <p class="page-lede">Chaque étage affine le signal. Scrollez ou sélectionnez une étape — l’horloge suit.</p>
+    </div>
+  </header>
+  <main class="page__main" id="contenu">
+    <section class="section section--tight">
+      <div class="section__inner pipe-board">
+        <ol class="pipe" id="pipe">
+          <li class="pipe__stage is-active" data-stage="0" data-title="Foundations" data-detail="C, Shell, Make — structures, précision mémoire, discipline du binaire. Le geste avant l’outil complexe.">
+            <span class="pipe__tick">01</span>
+            <div class="pipe__body">
+              <h3>Foundations</h3>
+              <p>C, Shell, Make — précision, structures, discipline du binaire.</p>
+            </div>
+          </li>
+          <li class="pipe__stage" data-stage="1" data-title="Systems" data-detail="Administration, chiffrement, pare-feu, services. La machine comme terrain : réduire la surface, journaliser, durcir.">
+            <span class="pipe__tick">02</span>
+            <div class="pipe__body">
+              <h3>Systems</h3>
+              <p>Administration, durcissement, services — la machine comme terrain.</p>
+            </div>
+          </li>
+          <li class="pipe__stage" data-stage="2" data-title="Net &amp; cyber" data-detail="Réseaux, forensic, pentest / red team. Lire le trafic, figer une preuve, trouver la faille — sans spectacle.">
+            <span class="pipe__tick">03</span>
+            <div class="pipe__body">
+              <h3>Net &amp; cyber</h3>
+              <p>Réseaux, forensic, pentest / red team — lire le trafic, trouver la faille.</p>
+            </div>
+          </li>
+          <li class="pipe__stage" data-stage="3" data-title="Tools" data-detail="Bots, TUI, searchers, utilitaires. Outiller le regard, automatiser le flux, garder le signal lisible.">
+            <span class="pipe__tick">04</span>
+            <div class="pipe__body">
+              <h3>Tools</h3>
+              <p>Bots, TUI, searchers, utilitaires — outiller le regard, automatiser le flux.</p>
+            </div>
+          </li>
+        </ol>
+        <aside class="pipe__detail" aria-live="polite">
+          <p class="pipe__detail-label">STAGE_FOCUS</p>
+          <h2 class="pipe__detail-title" id="pipe-detail-title">Foundations</h2>
+          <p class="pipe__detail-body" id="pipe-detail-body">C, Shell, Make — structures, précision mémoire, discipline du binaire. Le geste avant l’outil complexe.</p>
+          <div class="pipe__clock" aria-hidden="true">
+            <span>CLK</span>
+            <div class="pipe__clock-bar"><i id="pipe-fill"></i></div>
+            <span id="pipe-val">01 / 04</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <p class="footer__mark"><span aria-hidden="true">∅</span> · Silence. Signal net.</p>
+    <p><a href="https://github.com/42randomuser" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </footer>
+  <script src="/main.js"></script>
+</body>
+</html>
