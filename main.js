@@ -2,6 +2,17 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  /* Ensure live background exists on every page */
+  if (!document.querySelector(".bg-live")) {
+    const bg = document.createElement("div");
+    bg.className = "bg-live";
+    bg.setAttribute("aria-hidden", "true");
+    bg.innerHTML =
+      '<div class="bg-live__orb bg-live__orb--a"></div><div class="bg-live__orb bg-live__orb--b"></div><div class="bg-live__orb bg-live__orb--c"></div><div class="bg-live__grid"></div><div class="bg-live__haze"></div>';
+    document.body.prepend(bg);
+  }
+  if (reduceMotion) document.documentElement.classList.add("reduce-motion");
+
   /* Mobile nav */
   const nav = document.querySelector(".topnav");
   const toggle = document.querySelector(".topnav__toggle");

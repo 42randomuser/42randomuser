@@ -34,7 +34,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background: #050505;
   color: var(--ink);
   font-family: var(--font-body);
   font-weight: 400;
@@ -81,6 +81,120 @@ img {
 .skip:focus {
   left: 1rem;
   top: 1rem;
+}
+
+/* Live animated background — global */
+.bg-live {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #050505;
+}
+
+.bg-live__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform, opacity;
+}
+
+.bg-live__orb--a {
+  width: min(55vw, 520px);
+  height: min(55vw, 520px);
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(245, 185, 66, 0.28) 0%, transparent 70%);
+  animation: bg-orb-a 22s ease-in-out infinite alternate;
+}
+
+.bg-live__orb--b {
+  width: min(48vw, 460px);
+  height: min(48vw, 460px);
+  right: -10%;
+  top: 28%;
+  background: radial-gradient(circle, rgba(200, 136, 26, 0.22) 0%, transparent 68%);
+  animation: bg-orb-b 26s ease-in-out infinite alternate;
+}
+
+.bg-live__orb--c {
+  width: min(60vw, 560px);
+  height: min(60vw, 560px);
+  left: 22%;
+  bottom: -22%;
+  background: radial-gradient(circle, rgba(245, 185, 66, 0.14) 0%, rgba(90, 50, 10, 0.08) 45%, transparent 70%);
+  animation: bg-orb-c 30s ease-in-out infinite alternate;
+}
+
+.bg-live__grid {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    linear-gradient(rgba(245, 185, 66, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 185, 66, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(600px) rotateX(58deg) scale(1.35);
+  transform-origin: center top;
+  opacity: 0.35;
+  animation: bg-grid-drift 28s linear infinite;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 55%, transparent 88%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 55%, transparent 88%);
+}
+
+.bg-live__haze {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(245, 185, 66, 0.08), transparent 55%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.15), rgba(5, 5, 5, 0.55) 45%, rgba(5, 5, 5, 0.82));
+  animation: bg-haze-pulse 16s ease-in-out infinite alternate;
+}
+
+@keyframes bg-orb-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(18%, 22%, 0) scale(1.18);
+  }
+}
+
+@keyframes bg-orb-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  to {
+    transform: translate3d(-20%, 14%, 0) scale(1.22);
+  }
+}
+
+@keyframes bg-orb-c {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(12%, -16%, 0) scale(1.15);
+  }
+}
+
+@keyframes bg-grid-drift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 0 128px, 64px 0;
+  }
+}
+
+@keyframes bg-haze-pulse {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Atmosphere — quiet behind text */
@@ -343,6 +457,8 @@ img {
 
 /* Page shell */
 .page {
+  position: relative;
+  z-index: 1;
   padding-top: var(--nav-h);
   min-height: 100svh;
   display: flex;
@@ -370,9 +486,9 @@ img {
   z-index: 0;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 48% 42% at 72% 36%, rgba(245, 185, 66, 0.11), transparent 62%),
-    radial-gradient(ellipse 35% 30% at 18% 78%, rgba(200, 136, 26, 0.05), transparent 55%),
-    linear-gradient(160deg, #0a0907 0%, #050505 50%, #0b0906 100%);
+    radial-gradient(ellipse 48% 42% at 72% 36%, rgba(245, 185, 66, 0.08), transparent 62%),
+    radial-gradient(ellipse 35% 30% at 18% 78%, rgba(200, 136, 26, 0.04), transparent 55%),
+    linear-gradient(160deg, rgba(10, 9, 7, 0.35) 0%, rgba(5, 5, 5, 0.2) 50%, rgba(11, 9, 6, 0.45) 100%);
 }
 
 .hero__field {
@@ -651,8 +767,8 @@ img {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 50% 70% at 85% 20%, rgba(245, 185, 66, 0.07), transparent 60%),
-    var(--bg);
+    radial-gradient(ellipse 50% 70% at 85% 20%, rgba(245, 185, 66, 0.08), transparent 60%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.25), rgba(5, 5, 5, 0.55));
   z-index: 0;
 }
 
@@ -694,7 +810,13 @@ img {
 
 .section {
   position: relative;
+  z-index: 1;
   padding: var(--section-y) 0;
+}
+
+#sides {
+  border-top: 1px solid var(--line);
+  background: rgba(10, 9, 7, 0.4);
 }
 
 .section--tight {
@@ -1335,7 +1457,7 @@ img {
   border-top: 1px solid var(--line);
   background:
     radial-gradient(ellipse 55% 40% at 50% 20%, rgba(245, 185, 66, 0.06), transparent 60%),
-    var(--bg-elev);
+    rgba(10, 9, 7, 0.45);
 }
 
 .skill-tree {
@@ -1345,7 +1467,7 @@ img {
   margin: 0 auto 1.75rem;
   min-height: clamp(28rem, 58vw, 34rem);
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(10, 9, 7, 0.9), rgba(5, 5, 5, 0.95));
+  background: linear-gradient(180deg, rgba(10, 9, 7, 0.72), rgba(5, 5, 5, 0.78));
   overflow: hidden;
 }
 
@@ -1756,4 +1878,32 @@ img {
   body.has-cursor {
     cursor: auto;
   }
+
+  .bg-live__orb,
+  .bg-live__grid,
+  .bg-live__haze {
+    animation: none !important;
+  }
+
+  .bg-live__orb--a {
+    transform: translate3d(8%, 10%, 0);
+  }
+
+  .bg-live__orb--b {
+    transform: translate3d(-8%, 6%, 0);
+  }
+
+  .bg-live__orb--c {
+    transform: none;
+  }
+
+  .bg-live__grid {
+    opacity: 0.2;
+  }
+}
+
+html.reduce-motion .bg-live__orb,
+html.reduce-motion .bg-live__grid,
+html.reduce-motion .bg-live__haze {
+  animation: none !important;
 }
