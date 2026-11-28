@@ -35,7 +35,8 @@
     <div class="page-hero__inner">
       <p class="eyebrow">Profil</p>
       <h1 class="page-title">Formation et compétences.</h1>
-      <p class="page-lede">Étudiant à l’école 42. Présentation anonyme — formation, outils et domaines techniques, sans données personnelles.</p>
+      <p class="page-lede">Étudiant à l’école 42. Présentation anonyme — formation, arbre de compétences interactif, sans données personnelles.</p>
+      <p style="margin-top:1.25rem"><a class="btn btn--ghost" href="#arbre">Voir l’arbre de compétences</a></p>
     </div>
   </header>
   <main class="page__main" id="contenu">
@@ -55,29 +56,109 @@
             </ul>
           </div>
           <div class="meta-block">
-            <h2 class="meta-block__label">Stack</h2>
-            <ul class="stack-list" aria-label="Outils">
-              <li><span>01</span>C</li>
-              <li><span>02</span>Shell</li>
-              <li><span>03</span>Make</li>
-              <li><span>04</span>Git</li>
-              <li><span>05</span>Fedora</li>
-              <li><span>06</span>Vim</li>
-            </ul>
-          </div>
-          <div class="meta-block">
-            <h2 class="meta-block__label">Domaines</h2>
-            <ul class="domain-list" aria-label="Domaines">
-              <li><span>01</span>Réseaux</li>
-              <li><span>02</span>Forensic</li>
-              <li><span>03</span>Cybersécurité</li>
-              <li><span>04</span>Pentest / red team</li>
-            </ul>
-          </div>
-          <div class="meta-block">
             <h2 class="meta-block__label">Disponibilité</h2>
             <p class="status-line"><span class="status-dot" aria-hidden="true"></span> Ouvert aux échanges techniques via GitHub</p>
           </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section skill-section" id="arbre">
+      <div class="section__inner">
+        <p class="eyebrow reveal-ready">Arbre de compétences</p>
+        <h2 class="section__title reveal-ready">Progression technique.</h2>
+        <p class="section__lede reveal-ready">Cliquez un nœud pour le détail. Les branches se débloquent comme un arbre de skill — fondations, outils, domaines, puis projets.</p>
+
+        <div class="skill-tree" id="skill-tree" data-active="root">
+          <svg class="skill-tree__edges" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <path class="skill-edge" data-from="root" data-to="c" d="M500,70 C500,120 220,140 220,190" />
+            <path class="skill-edge" data-from="root" data-to="shell" d="M500,70 C500,120 360,140 360,190" />
+            <path class="skill-edge" data-from="root" data-to="make" d="M500,70 C500,110 500,140 500,190" />
+            <path class="skill-edge" data-from="root" data-to="git" d="M500,70 C500,120 640,140 640,190" />
+            <path class="skill-edge" data-from="root" data-to="linux" d="M500,70 C500,120 780,140 780,190" />
+            <path class="skill-edge" data-from="c" data-to="algo" d="M220,250 C220,290 160,310 160,350" />
+            <path class="skill-edge" data-from="shell" data-to="sys" d="M360,250 C360,290 320,310 320,350" />
+            <path class="skill-edge" data-from="make" data-to="sys" d="M500,250 C500,290 320,320 320,350" />
+            <path class="skill-edge" data-from="git" data-to="net" d="M640,250 C640,290 500,310 500,350" />
+            <path class="skill-edge" data-from="linux" data-to="cyber" d="M780,250 C780,290 680,310 680,350" />
+            <path class="skill-edge" data-from="algo" data-to="core" d="M160,410 C160,450 280,470 340,470" />
+            <path class="skill-edge" data-from="sys" data-to="core" d="M320,410 C320,450 340,460 340,470" />
+            <path class="skill-edge" data-from="net" data-to="side" d="M500,410 C500,450 660,460 660,470" />
+            <path class="skill-edge" data-from="cyber" data-to="side" d="M680,410 C680,450 660,460 660,470" />
+          </svg>
+
+          <div class="skill-tree__nodes">
+            <button type="button" class="skill-node is-unlocked is-active" data-id="root" style="--x:50%;--y:8%" data-title="Fondations" data-desc="Base du parcours : école 42, méthode projet, discipline du code. Tout le reste part d’ici.">
+              <span class="skill-node__ring"></span>
+              <span class="skill-node__label">∅</span>
+              <span class="skill-node__name">Fondations</span>
+            </button>
+
+            <button type="button" class="skill-node" data-id="c" data-requires="root" style="--x:22%;--y:36%" data-title="C" data-desc="Langage principal du cursus 42 — mémoire, structures, précision binaire.">
+              <span class="skill-node__ring"></span>
+              <span class="skill-node__label">C</span>
+              <span class="skill-node__name">Langage C</span>
+            </button>
+            <button type="button" class="skill-node" data-id="shell" data-requires="root" style="--x:36%;--y:36%" data-title="Shell" data-desc="Automatisation, scripts, pipeline de commandes au quotidien.">
+              <span class="skill-node__ring"></span>
+              <span class="skill-node__label">Sh</span>
+              <span class="skill-node__name">Shell</span>
+            </button>
+            <button type="button" class="skill-node" data-id="make" data-requires="root" style="--x:50%;--y:36%" data-title="Make" data-desc="Builds reproductibles, dépendances, discipline de compilation.">
+              <span class="skill-node__ring"></span>
+              <span class="skill-node__label">Mk</span>
+              <span class="skill-node__name">Make</span>
+            </button>
+            <button type="button" class="skill-node" data-id="git" data-requires="root" style="--x:64%;--y:36%" data-title="Git" data-desc="Versionnement, historique, collaboration sur dépôts.">
+              <span class="skill-node__ring"></span>
+              <span class="skill-node__label">Git</span>
+              <span class="skill-node__name">Git</span>
+            </button>
+            <button type="button" class="skill-node" data-id="linux" data-requires="root" style="--x:78%;--y:36%" data-title="Fedora · Vim" data-desc="Environnement quotidien : Fedora comme terrain, Vim comme poste de pilotage.">
+              <span class="skill-node__ring"></span>
+              <span class="skill-node__label">Lx</span>
+              <span class="skill-node__name">Fedora · Vim</span>
+            </button>
+
+            <button type="button" class="skill-node" data-id="algo" data-requires="c" style="--x:16%;--y:64%" data-title="Algorithmes" data-desc="Structures de données et complexité — ex. push_swap (common core).">
+              <span class="skill-node__ring"></span>
+              <span class="skill-node__label">Al</span>
+              <span class="skill-node__name">Algorithmes</span>
+            </button>
+            <button type="button" class="skill-node" data-id="sys" data-requires="shell,make" style="--x:32%;--y:64%" data-title="Systèmes" data-desc="Administration et durcissement Linux — ex. Born2beRoot (common core).">
+              <span class="skill-node__ring"></span>
+              <span class="skill-node__label">Sy</span>
+              <span class="skill-node__name">Systèmes</span>
+            </button>
+            <button type="button" class="skill-node" data-id="net" data-requires="git" style="--x:50%;--y:64%" data-title="Réseaux · Forensic" data-desc="Lire un trafic, figer une preuve, comprendre les flux réseau.">
+              <span class="skill-node__ring"></span>
+              <span class="skill-node__label">Ne</span>
+              <span class="skill-node__name">Réseaux</span>
+            </button>
+            <button type="button" class="skill-node" data-id="cyber" data-requires="linux" style="--x:68%;--y:64%" data-title="Cyber" data-desc="Pentest / red team — trouver et exploiter des faiblesses dans un cadre contrôlé.">
+              <span class="skill-node__ring"></span>
+              <span class="skill-node__label">Cy</span>
+              <span class="skill-node__name">Cyber</span>
+            </button>
+
+            <button type="button" class="skill-node skill-node--wide" data-id="core" data-requires="algo,sys" style="--x:34%;--y:88%" data-title="Common core 42" data-desc="Projets du tronc commun : push_swap, Born2beRoot, piscine-python (common core).">
+              <span class="skill-node__ring"></span>
+              <span class="skill-node__label">42</span>
+              <span class="skill-node__name">Common core</span>
+            </button>
+            <button type="button" class="skill-node skill-node--wide" data-id="side" data-requires="net,cyber" style="--x:66%;--y:88%" data-title="Side projects" data-desc="Outils personnels : BlackCat, bot-protect, 42tui, PULSE, vitrine restaurant…">
+              <span class="skill-node__ring"></span>
+              <span class="skill-node__label">SP</span>
+              <span class="skill-node__name">Side projects</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="skill-panel" id="skill-panel" aria-live="polite">
+          <p class="skill-panel__kicker">Nœud actif</p>
+          <h3 class="skill-panel__title" id="skill-panel-title">Fondations</h3>
+          <p class="skill-panel__body" id="skill-panel-body">Base du parcours : école 42, méthode projet, discipline du code. Tout le reste part d’ici.</p>
+          <button type="button" class="btn btn--ghost" id="skill-unlock-next">Débloquer la suite</button>
         </aside>
       </div>
     </section>

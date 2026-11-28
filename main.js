@@ -63,7 +63,7 @@
     });
 
     const hoverSel =
-      "a, button, .pipe__stage, .work-row, .btn, .topnav__toggle, summary";
+      "a, button, .pipe__stage, .work-row, .btn, .topnav__toggle, .skill-node, summary";
     document.querySelectorAll(hoverSel).forEach((el) => {
       el.addEventListener("pointerenter", () => cursor.classList.add("is-hover"));
       el.addEventListener("pointerleave", () => cursor.classList.remove("is-hover"));
@@ -72,7 +72,7 @@
 
   /* Reveal */
   const revealTargets = document.querySelectorAll(
-    ".reveal-ready, .prose p, .meta-block, .pipe__stage, .work-row, .home-strip__link, .project__body p, .project__tags, .pipe__detail"
+    ".reveal-ready, .prose p, .meta-block, .pipe__stage, .work-row, .home-strip__link, .project__body p, .project__tags, .pipe__detail, .skill-tree, .skill-panel"
   );
   revealTargets.forEach((el) => el.classList.add("reveal"));
 
@@ -97,6 +97,106 @@
     window.setTimeout(() => {
       revealTargets.forEach((el) => el.classList.add("is-visible"));
     }, 4500);
+  }
+
+  /* Skill tree */
+  const tree = document.getElementById("skill-tree");
+  if (tree) {
+    const nodes = Array.from(tree.querySelectorAll(".skill-node"));
+    const edges = Array.from(tree.querySelectorAll(".skill-edge"));
+    const panelTitle = document.getElementById("skill-panel-title");
+    const panelBody = document.getElementById("skill-panel-body");
+    const unlockBtn = document.getElementById("skill-unlock-next");
+    const unlocked = new Set(["root"]);
+
+    const byId = Object.fromEntries(nodes.map((n) => [n.dataset.id, n]));
+
+    const requirementsMet = (node) => {
+      const req = (node.dataset.requires || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      return req.every((id) => unlocked.has(id));
+    };
+
+    const syncEdges = () => {
+      edges.forEach((edge) => {
+        const from = edge.dataset.from;
+        const to = edge.dataset.to;
+        edge.classList.toggle("is-lit", unlocked.has(from) && unlocked.has(to));
+      });
+    };
+
+    const setActive = (id) => {
+      nodes.forEach((n) => n.classList.toggle("is-active", n.dataset.id === id));
+      const node = byId[id];
+      if (!node) return;
+      if (panelTitle) panelTitle.textContent = node.dataset.title || "";
+      if (panelBody) panelBody.textContent = node.dataset.desc || "";
+      tree.dataset.active = id;
+    };
+
+    const unlockNode = (id) => {
+      const node = byId[id];
+      if (!node || unlocked.has(id) || !requirementsMet(node)) return false;
+      unlocked.add(id);
+      node.classList.add("is-unlocked");
+      syncEdges();
+      setActive(id);
+      return true;
+    };
+
+    const unlockWave = () => {
+      const locked = nodes.filter((n) => !unlocked.has(n.dataset.id) && requirementsMet(n));
+      if (!locked.length) {
+        if (unlockBtn) unlockBtn.textContent = "Arbre complet";
+        return;
+      }
+      locked.forEach((n, i) => {
+        window.setTimeout(() => unlockNode(n.dataset.id), reduceMotion ? 0 : i * 160);
+      });
+    };
+
+    nodes.forEach((node) => {
+      if (unlocked.has(node.dataset.id)) node.classList.add("is-unlocked");
+      node.addEventListener("click", () => {
+        const id = node.dataset.id;
+        if (!unlocked.has(id)) {
+          if (!requirementsMet(node)) return;
+          unlockNode(id);
+          return;
+        }
+        setActive(id);
+      });
+    });
+
+    if (unlockBtn) unlockBtn.addEventListener("click", unlockWave);
+
+    syncEdges();
+    setActive("root");
+
+    if (!reduceMotion) {
+      const auto = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            window.setTimeout(() => unlockWave(), 450);
+            window.setTimeout(() => unlockWave(), 1100);
+            window.setTimeout(() => unlockWave(), 1800);
+            auto.disconnect();
+          });
+        },
+        { threshold: 0.25 }
+      );
+      auto.observe(tree);
+    } else {
+      nodes.forEach((n) => {
+        unlocked.add(n.dataset.id);
+        n.classList.add("is-unlocked");
+      });
+      syncEdges();
+      if (unlockBtn) unlockBtn.textContent = "Arbre complet";
+    }
   }
 
   /* Pipeline */
