@@ -492,9 +492,7 @@ img {
   line-height: 0.8;
   letter-spacing: -0.07em;
   color: var(--ink);
-  opacity: 0;
-  transform: translateY(24px);
-  animation: rise 1s var(--ease) 0.15s forwards;
+  animation: rise-soft 0.9s var(--ease) both;
 }
 
 .headline {
@@ -506,9 +504,7 @@ img {
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--ink-soft);
-  opacity: 0;
-  transform: translateY(20px);
-  animation: rise 1s var(--ease) 0.3s forwards;
+  animation: rise-soft 0.9s var(--ease) 0.08s both;
 }
 
 .lede {
@@ -517,9 +513,7 @@ img {
   font-size: clamp(1rem, 1.5vw, 1.12rem);
   font-weight: 300;
   color: var(--muted);
-  opacity: 0;
-  transform: translateY(16px);
-  animation: rise 1s var(--ease) 0.45s forwards;
+  animation: rise-soft 0.9s var(--ease) 0.16s both;
 }
 
 .cta {
@@ -527,9 +521,7 @@ img {
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.5rem;
-  opacity: 0;
-  transform: translateY(14px);
-  animation: rise 1s var(--ease) 0.6s forwards;
+  animation: rise-soft 0.9s var(--ease) 0.24s both;
 }
 
 .btn {
@@ -579,8 +571,7 @@ img {
   height: 2.2rem;
   display: grid;
   place-items: start center;
-  opacity: 0;
-  animation: rise 1s var(--ease) 0.95s forwards;
+  animation: rise-soft 0.9s var(--ease) 0.5s both;
 }
 
 .scroll-hint__line {
@@ -1183,6 +1174,17 @@ img {
 }
 
 @keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise-soft {
+  from {
+    opacity: 0.35;
+    transform: translateY(14px);
+  }
   to {
     opacity: 1;
     transform: none;
