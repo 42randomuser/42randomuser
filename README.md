@@ -32,7 +32,7 @@
 
   <p><em>Tools, not biography.</em></p>
 
-  <img src="assets/stack.svg?v=en" alt="Stack — C, Shell, Make, Git, Fedora, Vim · networking, forensic, cyber (pentest / red team)" width="900" />
+  <img src="assets/stack.svg?v=skills2" alt="Stack — Languages: C, Python, JS/Node, Shell, C# · Systems: Fedora, Vim, Make/Git, Sysadmin, Windows · Security: networks, forensic, cyber (pentest / red team), OSINT · Tooling: Discord bots, TUI/CLI · Web: HTML/CSS/JS, TypeScript" width="900" />
 
 </div>
 
